@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="logo-dark.png" type="image/x-icon">
+    <title>Zeocod Solutions - Under Construction</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0f172a 0%, #581c87 50%, #0f172a 100%);
+            color: white;
+            position: relative;
+        }
+
+        .background {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+        }
+
+        .orb-1 {
+            top: 0;
+            left: 0;
+            width: 384px;
+            height: 384px;
+            background: #a855f7;
+            animation: float-1 20s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            bottom: 0;
+            right: 0;
+            width: 384px;
+            height: 384px;
+            background: #ec4899;
+            animation: float-2 25s ease-in-out infinite;
+        }
+
+        .orb-3 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 384px;
+            height: 384px;
+            background: #3b82f6;
+            opacity: 0.2;
+            animation: float-3 15s ease-in-out infinite;
+        }
+
+        @keyframes float-1 {
+            0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate(100px, -50px) scale(1.2) rotate(90deg); }
+        }
+
+        @keyframes float-2 {
+            0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate(-100px, 100px) scale(1.3) rotate(-90deg); }
+        }
+
+        @keyframes float-3 {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(calc(-50% - 50px), calc(-50% + 50px)) scale(1.1); }
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: particle-rise 15s linear infinite;
+        }
+
+        @keyframes particle-rise {
+            0% { transform: translateY(0) translateX(0); opacity: 0.2; }
+            100% { transform: translateY(-200px) translateX(100px); opacity: 0; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .content {
+            max-width: 1024px;
+            width: 100%;
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-container {
+            margin-bottom: 1px;
+            animation: scaleRotate 1s ease-out;
+        }
+
+        @keyframes scaleRotate {
+            from {
+                transform: scale(0) rotate(-180deg);
+            }
+            to {
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .company-name {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #c084fc 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease-out 0.1s backwards;
+        }
+
+        .slogan {
+            font-size: 16px;
+            color: #fbbf24;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            animation: fadeInUp 0.8s ease-out 0.15s backwards;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #e9d5ff;
+            margin-bottom: 12px;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .description {
+            font-size: 15px;
+            color: #d8b4fe;
+            max-width: 600px;
+            margin: 0 auto 28px;
+            line-height: 1.5;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .loader {
+            display: none;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: #c084fc;
+            border-radius: 50%;
+            animation: bounce 1.5s ease-in-out infinite;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .contact-section {
+            margin-bottom: 28px;
+            animation: fadeInUp 0.8s ease-out 1s backwards;
+        }
+
+        .contact-section h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .contact-card:nth-child(1) { animation-delay: 1.2s; }
+        .contact-card:nth-child(2) { animation-delay: 1.3s; }
+        .contact-card:nth-child(3) { animation-delay: 1.4s; }
+        .contact-card:nth-child(4) { animation-delay: 1.5s; }
+
+        .contact-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .contact-card:active {
+            transform: translateY(-5px) scale(0.95);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .contact-card:hover .contact-icon {
+            transform: scale(1.1);
+        }
+
+        .icon-email { background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%); }
+        .icon-whatsapp { background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%); }
+        .icon-linkedin { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
+        .icon-facebook { background: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%); }
+
+        .contact-card:hover.card-email { box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.5); }
+        .contact-card:hover.card-whatsapp { box-shadow: 0 25px 50px -12px rgba(34, 197, 94, 0.5); }
+        .contact-card:hover.card-linkedin { box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.5); }
+        .contact-card:hover.card-facebook { box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.5); }
+
+        .contact-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contact-card p {
+            font-size: 13px;
+            color: #e9d5ff;
+        }
+
+        .footer {
+            color: rgba(216, 180, 254, 0.6);
+            font-size: 12px;
+            animation: fadeInUp 0.8s ease-out 1.4s backwards;
+        }
+
+        .company-footer {
+            color: rgba(216, 180, 254, 0.8);
+            font-size: 13px;
+            margin-bottom: 4px;
+            animation: fadeInUp 0.8s ease-out 1.4s backwards;
+        }
+
+        /* SVG Icons */
+        .icon {
+            width: 24px;
+            height: 24px;
+            stroke: white;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            .company-name {
+                font-size: 36px;
+            }
+
+            .slogan {
+                font-size: 14px;
+            }
+
+            .contact-section h2 {
+                font-size: 24px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="content">
+            <!-- Logo -->
+            <div class="logo-container">
+                <img src="logo-dark.png" alt="Zeocod Solutions Logo" class="logo">
+            </div>
+
+            <!-- Company Name -->
+            <h1 class="company-name">Zeocod Solutions</h1>
+            
+            <!-- Slogan -->
+            <p class="slogan">Excellence Engineered</p>
+
+            <!-- Heading -->
+            <h1>We're Building Something Amazing</h1>
+
+            <!-- Subtitle -->
+            <p class="subtitle">Our website is currently under construction</p>
+
+            <!-- Description -->
+            <p class="description">
+                We're working hard to bring you an exceptional experience. In the meantime, feel free to reach out to us through any of the channels below.
+            </p>
+
+            <!-- Contact Section -->
+            <div class="contact-section">
+                <h2>Get In Touch</h2>
+                <div class="contact-grid">
+                    <!-- Email -->
+                    <a href="mailto:info@zeocod.com" class="contact-card card-email">
+                        <div class="contact-icon icon-email">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Email</h3>
+                        <p>Contact us</p>
+                    </a>
+
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/+94720521333" target="_blank" rel="noopener noreferrer" class="contact-card card-whatsapp">
+                        <div class="contact-icon icon-whatsapp">
+                            <svg class="icon" viewBox="0 0 36 36" fill="white" stroke="none">
+                                <path d="M26.576 5.363c-2.69-2.69-6.406-4.354-10.511-4.354-8.209 0-14.865 6.655-14.865 14.865 0 2.732 0.737 5.291 2.022 7.491l-0.038-0.070-2.109 7.702 7.879-2.067c2.051 1.139 4.498 1.809 7.102 1.809h0.006c8.209-0.003 14.862-6.659 14.862-14.868 0-4.103-1.662-7.817-4.349-10.507l0 0zM16.062 28.228h-0.005c-0 0-0.001 0-0.001 0-2.319 0-4.489-0.64-6.342-1.753l0.056 0.031-0.451-0.267-4.675 1.227 1.247-4.559-0.294-0.467c-1.185-1.862-1.889-4.131-1.889-6.565 0-6.822 5.531-12.353 12.353-12.353s12.353 5.531 12.353 12.353c0 6.822-5.53 12.353-12.353 12.353h-0zM22.838 18.977c-0.371-0.186-2.197-1.083-2.537-1.208-0.341-0.124-0.589-0.185-0.837 0.187-0.246 0.371-0.958 1.207-1.175 1.455-0.216 0.249-0.434 0.279-0.805 0.094-1.15-0.466-2.138-1.087-2.997-1.852l0.010 0.009c-0.799-0.74-1.484-1.587-2.037-2.521l-0.028-0.052c-0.216-0.371-0.023-0.572 0.162-0.757 0.167-0.166 0.372-0.434 0.557-0.65 0.146-0.179 0.271-0.384 0.366-0.604l0.006-0.017c0.043-0.087 0.068-0.188 0.068-0.296 0-0.131-0.037-0.253-0.101-0.357l0.002 0.003c-0.094-0.186-0.836-2.014-1.145-2.758-0.302-0.724-0.609-0.625-0.836-0.637-0.216-0.010-0.464-0.012-0.712-0.012-0.395 0.010-0.746 0.188-0.988 0.463l-0.001 0.002c-0.802 0.761-1.3 1.834-1.3 3.023 0 0.026 0 0.053 0.001 0.079l-0-0.004c0.131 1.467 0.681 2.784 1.527 3.857l-0.012-0.015c1.604 2.379 3.742 4.282 6.251 5.564l0.094 0.043c0.548 0.248 1.25 0.513 1.968 0.74l0.149 0.041c0.442 0.14 0.951 0.221 1.479 0.221 0.303 0 0.601-0.027 0.889-0.078l-0.031 0.004c1.069-0.223 1.956-0.868 2.497-1.749l0.009-0.017c0.165-0.366 0.261-0.793 0.261-1.242 0-0.185-0.016-0.366-0.047-0.542l0.003 0.019c-0.092-0.155-0.34-0.247-0.712-0.434z"/>
+                            </svg>
+                        </div>
+                        <h3>WhatsApp</h3>
+                        <p>Contact us</p>
+                    </a>
+
+                    <!-- LinkedIn -->
+                    <a href="https://linkedin.com/company/zeocod-solutions" target="_blank" rel="noopener noreferrer" class="contact-card card-linkedin">
+                        <div class="contact-icon icon-linkedin">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </div>
+                        <h3>LinkedIn</h3>
+                        <p>Contact us</p>
+                    </a>
+
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/share/1FUHPnNHPr/" target="_blank" rel="noopener noreferrer" class="contact-card card-facebook">
+                        <div class="contact-icon icon-facebook">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </div>
+                        <h3>Facebook</h3>
+                        <p>Contact us</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <p class="company-footer">© 2025 Zeocod Solutions</p>
+            <p class="footer">Thank you for your patience</p>
+        </div>
+    </div>
+
+    <script>
+        // Generate floating particles
+        const background = document.querySelector('.background');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            background.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
